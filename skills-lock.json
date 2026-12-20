@@ -14,6 +14,13 @@
       "source": "anthropics/skills",
       "sourceType": "github"
     },
+    "git-commit": {
+      "commit": "ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b",
+      "computedHash": "90716f49501831c6c0679509b295495021eae83923d6a39035ce7c2d9cd2e8f2",
+      "skillPath": "skills/git-commit/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
     "vercel-react-best-practices": {
       "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
