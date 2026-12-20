@@ -18,18 +18,13 @@ export default function Home() {
   const [commandText, setCommandText] = useState("");
   const [showOutput, setShowOutput] = useState(false);
   const [showCursor, setShowCursor] = useState(true);
-  const [randomContent, setRandomContent] = useState({ title: "", bio: "" });
+  const [randomContent] = useState(getRandomContentPair);
   const [isInteractive, setIsInteractive] = useState(false);
   const [currentInput, setCurrentInput] = useState("");
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [showInitialContent, setShowInitialContent] = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
   const terminalRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // Get random content on component mount
-    setRandomContent(getRandomContentPair());
-  }, []);
 
   useEffect(() => {
     const command = randomContent.title;
@@ -132,7 +127,7 @@ export default function Home() {
 
               <div className={`output-hidden ${showOutput ? "" : "hidden"}`}>
                 <div className={`info-line ${showOutput ? "" : "hidden"}`}>
-                  <span className="bio">{randomContent.bio}</span>
+                  <span className="bio">{showOutput && randomContent.bio}</span>
                 </div>
               </div>
             </>

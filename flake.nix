@@ -19,6 +19,7 @@
           typescript
           prettier
           typescript-language-server
+          skills
         ];
       };
     };
