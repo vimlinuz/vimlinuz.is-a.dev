@@ -1,3 +1,4 @@
+import { Wordmark } from "../components/Wordmark";
 import ExternalLink from "../components/ExternalLink";
 import Page from "../components/Page";
 import Image from "next/image";
@@ -15,29 +16,35 @@ export default function About() {
           height={56}
           alt=""
         />
-        <div>
-          <h1 className="font-semibold tracking-[-0.3px] text-ink text-base/[26px] wide:text-lg/[26px]">
-            Santosh Shrestha{" "}
-            <ExternalLink
-              className="inline-block font-mono text-[13px]/[1.6] font-normal text-aqua hover:text-lavender"
-              href={github}
-            >
-              @vimlinuz
-            </ExternalLink>
-          </h1>
-          Nepal · BSc CSIT student
-        </div>
+        <h1 className="text-2xl/[1.6]">
+          <ExternalLink href={github} className="block">
+            <Wordmark />
+          </ExternalLink>
+        </h1>
       </div>
       <div className="mt-8 max-w-[66ch] space-y-4 wide:mt-11">
         <p className="text-base/[1.6] text-ink">
-          I’ve always been curious about what happens between pressing a key and
-          seeing bytes land on disk. That curiosity drew me to Linux and
-          eventually led me to write my own systems tools.
+          I’m currently a BSc CSIT student working toward becoming a
+          systems programmer. My favorite way to learn is to pick something I
+          do every day on Linux and see if I can build a tool for it.
         </p>
         <p>
-          When I’m not studying for my BSc CSIT degree, I enjoy building
-          command-line utilities in Rust, refining my NixOS configuration, and
-          finding ways to do more from the keyboard.
+          I like staying in my editor when I write. So I built{" "}
+          <ExternalLink className="text-aqua" href={github + "/mdwatch"}>
+            mdwatch
+          </ExternalLink>
+          , a Rust tool that refreshes a Markdown preview in my browser every
+          time I save. For switching projects, I wrote{" "}
+          <ExternalLink className="text-aqua" href={github + "/tmux-sm"}>
+            tmux-sm
+          </ExternalLink>
+          . I can type part of a directory name and jump straight into a tmux
+          session there.
+        </p>
+        <p>
+          I have a soft spot for low-level software and anything that keeps my
+          hands on the keyboard. I’d like to say it’s for efficiency, but
+          honestly, I’m just terrible with a mouse.
         </p>
       </div>
       <div className="mt-8 grid gap-8 wide:mt-11 wide:grid-cols-2 wide:gap-10">
@@ -64,18 +71,24 @@ export default function About() {
         <section>
           <h2>Currently</h2>
           <p>
-            Exploring deep learning and NLP, learning how modern language models
-            work, experimenting with Transformers, attention mechanisms, and
-            fine-tuning pretrained models using PyTorch.
+            I’m learning how language models work, from attention in
+            Transformers to fine-tuning pretrained models with PyTorch. One of
+            my experiments is{" "}
+            <ExternalLink className="text-aqua" href={github + "/wordpilot"}>
+              wordpilot
+            </ExternalLink>
+            , an autocomplete tool trained on the complete works of Shakespeare.
           </p>
         </section>
       </div>
       <section className="mt-8 max-w-[66ch] space-y-4 wide:mt-11">
         <h2>Open source</h2>
         <p>
-          I maintain packages in Nixpkgs, including my Markdown previewer,
-          mdwatch. I also contribute fixes to tools I use, from desktop controls
-          in Noctalia to plugins for my editor.
+          My open-source contributions mostly revolve around the Linux
+          ecosystem, developer tooling, and NixOS. It usually starts with
+          something bothering me enough to look at the source code. Sometimes
+          I find a workaround, sometimes I learn something new, and
+          occasionally I end up opening a pull request.
         </p>
         <ExternalLink
           className="block text-aqua hover:text-lavender"
@@ -86,6 +99,10 @@ export default function About() {
       </section>
       <section className="mt-8 border-t border-line pt-4 wide:mt-11">
         <h2>Contact</h2>
+        <p className="mb-5 max-w-[66ch]">
+          Want to talk about Linux, Rust, or something you’re building?
+          I prefer Discord.
+        </p>
         <Contact full />
       </section>
     </Page>

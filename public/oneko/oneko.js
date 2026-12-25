@@ -8,11 +8,10 @@
     );
   if (isMobile) return;
 
-  const isReducedMotion =
-    window.matchMedia(`(prefers-reduced-motion: reduce)`) === true ||
-    window.matchMedia(`(prefers-reduced-motion: reduce)`).matches === true;
-
-  if (isReducedMotion) return;
+  const disabled = window.matchMedia(
+    "(max-width: 768px), (pointer: coarse), (prefers-reduced-motion: reduce)",
+  );
+  let animationFrame;
 
   const nekoEl = document.createElement("div");
   let persistPosition = true;
@@ -136,12 +135,8 @@
 
     nekoEl.style.backgroundImage = `url(${nekoFile})`;
 
-    document.body.appendChild(nekoEl);
-
-    document.addEventListener("mousemove", function (event) {
-      mousePosX = event.clientX;
-      mousePosY = event.clientY;
-    });
+    disabled.addEventListener("change", syncVisibility);
+    syncVisibility();
 
     if (persistPosition) {
       window.addEventListener("beforeunload", function () {
@@ -161,8 +156,23 @@
         );
       });
     }
+  }
 
-    window.requestAnimationFrame(onAnimationFrame);
+  function trackMouse(event) {
+    mousePosX = event.clientX;
+    mousePosY = event.clientY;
+  }
+
+  function syncVisibility() {
+    if (disabled.matches) {
+      window.cancelAnimationFrame(animationFrame);
+      document.removeEventListener("mousemove", trackMouse);
+      nekoEl.remove();
+      return;
+    }
+    document.body.appendChild(nekoEl);
+    document.addEventListener("mousemove", trackMouse);
+    animationFrame = window.requestAnimationFrame(onAnimationFrame);
   }
 
   let lastFrameTimestamp;
@@ -179,7 +189,7 @@
       lastFrameTimestamp = timestamp;
       frame();
     }
-    window.requestAnimationFrame(onAnimationFrame);
+    animationFrame = window.requestAnimationFrame(onAnimationFrame);
   }
 
   function setSprite(name, frame) {

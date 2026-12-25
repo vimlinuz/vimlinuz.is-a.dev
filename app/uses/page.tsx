@@ -84,8 +84,8 @@ const setup: Record<string, [SetupIconName, string, string, string?][]> = {
     [
       "wallpaper",
       "Wallpaper",
-      "My desktop wallpaper and Niri panel.",
-      config + "/blob/HEAD/docs/screenshots.md",
+      "My collection of desktop wallpapers.",
+      github + "/wall-archive",
     ],
     [
       "cursor",

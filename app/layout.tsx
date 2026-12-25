@@ -3,14 +3,14 @@ import Script from "next/script";
 import type { Metadata } from "next";
 import { inter, mono, script } from "./fonts";
 import Header from "./components/Header";
-import { github, email, ring } from "./links";
+import { github, ring } from "./links";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vimlinuz.is-a.dev"),
   title: { default: "Santosh Shrestha · vimlinuz", template: "%s · vimlinuz" },
   description:
-    "Santosh Shrestha, a developer from Nepal building Rust tools and contributing to Nixpkgs.",
+    "Santosh Shrestha (@vimlinuz) builds command-line tools in Rust and maintains packages in Nixpkgs.",
   openGraph: { images: "/vimlinuz.png" },
 };
 
@@ -35,7 +35,6 @@ export default function RootLayout({
               className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-[13px] font-medium wide:gap-5"
             >
               <ExternalLink href={github}>GitHub</ExternalLink>
-              <a href={"mailto:" + email}>Email</a>
               <ExternalLink href={github + "/vimlinuz.is-a.dev"}>
                 Website source
               </ExternalLink>
