@@ -1,27 +1,25 @@
+import Script from "next/script";
 import type { Metadata } from "next";
-import { inter, jetbrainsMono, playfair, dancingScript } from "./fonts";
-import InteractiveBackground from "./components/InteractiveBackground";
-import Oneko from "./components/Oneko";
+import { inter, mono, script } from "./fonts";
+import Header from "./components/Header";
+import { github, email, ring } from "./links";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vimlinuz.is-a.dev"),
-  title: "vimlinuz - Home",
-  description: "vimlinuz's personal website. Explore more about Santosh.",
-  keywords:
-    "vimlinuz, personal website, projects, blog, NixOS, developer, portfolio",
-  openGraph: {
-    images: "/vimlinuz.png",
-  },
+  title: { default: "Santosh Shrestha · vimlinuz", template: "%s · vimlinuz" },
+  description:
+    "Santosh Shrestha, a developer from Nepal building Rust tools and contributing to Nixpkgs.",
+  openGraph: { images: "/vimlinuz.png" },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en" style={{ backgroundColor: "#0f0f23" }}>
+    <html lang="en">
       <head>
         <link
           rel="stylesheet"
@@ -32,12 +30,22 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} ${playfair.variable} ${dancingScript.variable} antialiased`}
-        style={{ backgroundColor: "#0f0f23" }}
+        className={[inter.variable, mono.variable, script.variable].join(" ")}
       >
-        <InteractiveBackground />
-        <Oneko />
+        <Header />
         {children}
+        <footer>
+          <div className="wrap bar">
+            <span>© {new Date().getFullYear()} Santosh Shrestha</span>
+            <nav aria-label="Footer">
+              <a href={github}>GitHub</a>
+              <a href={"mailto:" + email}>Email</a>
+              <a href={github + "/vimlinuz.is-a.dev"}>Website source</a>
+              <a href={ring}>Nix Webring</a>
+            </nav>
+          </div>
+        </footer>
+        <Script src="/oneko/oneko.js" data-cat="/oneko/oneko.gif" />
       </body>
     </html>
   );

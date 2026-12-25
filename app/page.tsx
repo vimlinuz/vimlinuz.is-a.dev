@@ -1,50 +1,30 @@
-"use client";
-
-import { useState } from "react";
-
 import Image from "next/image";
-import Link from "next/link";
-import { getRandomContentPair } from "./lib/randomContent";
+import Contact from "./components/Contact";
 import NixWebring from "./components/NixWebring";
 
-export interface HistoryEntry {
-  command: string;
-  output: string;
-}
-
 export default function Home() {
-  const [randomContent] = useState(getRandomContentPair);
-
   return (
-    <div className="container">
-      <div className="terminal-buttons">
-        <div
-          className="btn close"
-          onClick={() => self.close()}
-          title="This might not work on every browser sorry ;("
-          style={{ textDecoration: "none" }}
-        >
-          <i className="fa-solid fa-xmark"></i>
-        </div>
+    <main className="wrap home">
+      <div className="portrait">
+        <Image
+          src="/vimlinuz.png"
+          alt="Santosh Shrestha"
+          width={128}
+          height={128}
+          preload
+        />
       </div>
-      <div className="header">
-        <div className="profile-photo">
-          <Image src="/vimlinuz.png" alt="vimlinuz" width={120} height={120} />
-        </div>
-        <h1 className="name">VIMLINUZ</h1>
+      <div>
+        <h1 className="brand gradient">vimlinuz</h1>
+        <h2>Hey, I&apos;m Santosh.</h2>
       </div>
-
-      <div className="randomContent">
-        <div>{randomContent.title}</div>
-        <div>{randomContent.bio}</div>
-      </div>
-
-      <nav className="nav">
-        <Link href="/projects">Projects</Link>
-        <Link href="/about">About me</Link>
-      </nav>
-
+      <p>
+        I’m a developer from Nepal interested in systems programming, Linux, and
+        open source. I build tools in Rust, contribute to Nixpkgs, and spend an
+        unreasonable amount of time configuring my computer.
+      </p>
+      <Contact />
       <NixWebring />
-    </div>
+    </main>
   );
 }

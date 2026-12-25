@@ -1,30 +1,12 @@
-import {
-  Inter,
-  JetBrains_Mono,
-  Playfair_Display,
-  Dancing_Script,
-} from "next/font/google";
-
-export const inter = Inter({
-  variable: "--font-inter",
+import { Inter, JetBrains_Mono, Dancing_Script } from "next/font/google";
+export const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+export const mono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "400",
 });
-
-export const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+export const script = Dancing_Script({
+  variable: "--font-script",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-export const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-export const dancingScript = Dancing_Script({
-  variable: "--font-dancing-script",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "600",
 });
