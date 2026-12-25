@@ -1,3 +1,4 @@
+import ExternalLink from "../components/ExternalLink";
 import Page from "../components/Page";
 import { github } from "../links";
 export const metadata = { title: "Projects" };
@@ -51,22 +52,24 @@ export default function Projects() {
                   />
                   {language}
                 </span>
-                {extra && <a href={url + anchor}>{extra}</a>}
-                <a
+                {extra && (
+                  <ExternalLink href={url + anchor}>{extra}</ExternalLink>
+                )}
+                <ExternalLink
                   className="text-aqua hover:text-lavender"
                   href={url}
                   aria-label={name + " on GitHub"}
                 >
                   GitHub ↗
-                </a>
+                </ExternalLink>
               </div>
             </article>
           );
         })}
       </div>
-      <a className="text-sm" href={github + "?tab=repositories"}>
+      <ExternalLink className="text-sm" href={github + "?tab=repositories"}>
         View all repositories on GitHub ↗
-      </a>
+      </ExternalLink>
     </Page>
   );
 }

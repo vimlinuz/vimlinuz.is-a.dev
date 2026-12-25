@@ -1,3 +1,4 @@
+import ExternalLink from "./ExternalLink";
 import Image from "next/image";
 import { github, ring } from "../links";
 
@@ -9,12 +10,12 @@ export default function NixWebring() {
       aria-label="Nix Webring"
       className="mt-2 flex flex-wrap items-center justify-center gap-[0.3rem] overflow-hidden rounded-[25px] border border-white/10 bg-black/30 px-2 py-1 shadow-[0_4px_16px_#0005] backdrop-blur-[10px] ring:mt-4 ring:gap-5 ring:px-6 ring:py-[0.35rem]"
     >
-      <a className={link} href={ring + "/prev/vimlinuz"}>
+      <ExternalLink className={link} href={ring + "/prev/vimlinuz"}>
         ◖&nbsp;prev
-      </a>
-      <a className={link} href={ring}>
+      </ExternalLink>
+      <ExternalLink className={link} href={ring}>
         Nix Webring
-      </a>
+      </ExternalLink>
       <a
         className="mx-[0.2rem] ring:mx-[0.3rem] motion-safe:animate-nix motion-safe:hover:animate-nix-spin hover:filter-[drop-shadow(0_0_20px_#bb86fc)_drop-shadow(0_0_30px_#4ecdc4cc)]"
         href={github + "/nixos"}
@@ -30,12 +31,12 @@ export default function NixWebring() {
           height={24}
         />
       </a>
-      <a className={link} href={ring + "/rand"}>
+      <ExternalLink className={link} href={ring + "/rand"}>
         Random
-      </a>
-      <a className={link} href={ring + "/next/vimlinuz"}>
+      </ExternalLink>
+      <ExternalLink className={link} href={ring + "/next/vimlinuz"}>
         next&nbsp;◗
-      </a>
+      </ExternalLink>
     </nav>
   );
 }

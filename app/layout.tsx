@@ -1,3 +1,4 @@
+import ExternalLink from "./components/ExternalLink";
 import Script from "next/script";
 import type { Metadata } from "next";
 import { inter, mono, script } from "./fonts";
@@ -33,10 +34,12 @@ export default function RootLayout({
               aria-label="Footer"
               className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-[13px] font-medium wide:gap-5"
             >
-              <a href={github}>GitHub</a>
+              <ExternalLink href={github}>GitHub</ExternalLink>
               <a href={"mailto:" + email}>Email</a>
-              <a href={github + "/vimlinuz.is-a.dev"}>Website source</a>
-              <a href={ring}>Nix Webring</a>
+              <ExternalLink href={github + "/vimlinuz.is-a.dev"}>
+                Website source
+              </ExternalLink>
+              <ExternalLink href={ring}>Nix Webring</ExternalLink>
             </nav>
           </div>
         </footer>

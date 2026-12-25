@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "./ExternalLink";
 import { Wordmark } from "./Wordmark";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -67,9 +68,9 @@ export default function Header() {
               </Link>
             );
           })}
-          <a href={contributions} onClick={() => setOpen(false)}>
+          <ExternalLink href={contributions} onClick={() => setOpen(false)}>
             Open Source ↗
-          </a>
+          </ExternalLink>
         </nav>
       </div>
     </header>

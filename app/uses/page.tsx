@@ -1,3 +1,4 @@
+import ExternalLink from "../components/ExternalLink";
 import Page from "../components/Page";
 import Image from "next/image";
 import { github } from "../links";
@@ -95,7 +96,7 @@ export default function Uses() {
       title="Uses"
       intro="The operating system, editor, hardware, and small aesthetic details I rely on every day."
     >
-      <a
+      <ExternalLink
         className="mt-4 mb-9 flex w-fit items-center gap-2 border border-white/13 bg-panel px-4 py-2 text-[13px] font-medium text-ink hover:border-lavender hover:bg-lavender/6 hover:text-lavender"
         href={config}
       >
@@ -107,7 +108,7 @@ export default function Uses() {
           <path d="M2 19V5h7l3 3h9v3M2 19l4-8h17l-4 8Z" />
         </svg>
         NixOS config on GitHub ↗
-      </a>
+      </ExternalLink>
       <div className="overflow-hidden rounded-[14px] border border-white/10 bg-panel p-[9px]">
         <Image
           className="h-auto w-full rounded-lg"
@@ -149,9 +150,9 @@ export default function Uses() {
                   key={name}
                 >
                   {href ? (
-                    <a className="hover:bg-white/2" href={href}>
+                    <ExternalLink className="hover:bg-white/2" href={href}>
                       {content}
-                    </a>
+                    </ExternalLink>
                   ) : (
                     <div>{content}</div>
                   )}

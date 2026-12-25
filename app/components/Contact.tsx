@@ -1,3 +1,4 @@
+import ExternalLink from "./ExternalLink";
 import Image from "next/image";
 import { github, email, matrix } from "../links";
 export default function Contact({ full = false }: { full?: boolean }) {
@@ -12,10 +13,10 @@ export default function Contact({ full = false }: { full?: boolean }) {
           : "flex flex-wrap items-center justify-center gap-2.5 wide:gap-3 max-[371px]:gap-2"
       }
     >
-      <a className={link} href={github}>
+      <ExternalLink className={link} href={github}>
         <Image src="/github.svg" width={15} height={15} alt="" />
         GitHub
-      </a>
+      </ExternalLink>
       <a className={link} href={"mailto:" + email}>
         <svg
           className="size-4 fill-none stroke-current stroke-[1.7] [stroke-linejoin:round]"
@@ -39,7 +40,7 @@ export default function Contact({ full = false }: { full?: boolean }) {
           Discord (@vimlinuz)
         </span>
       )}
-      <a className={link} href={matrix}>
+      <ExternalLink className={link} href={matrix}>
         <svg
           className="size-4 fill-none stroke-current stroke-[1.7] [stroke-linejoin:round]"
           viewBox="0 0 24 24"
@@ -48,7 +49,7 @@ export default function Contact({ full = false }: { full?: boolean }) {
           <path d="M3 3h15v11H8l-5 4ZM10 17h7l4 4V8" />
         </svg>
         {full ? "@vimlinuz:matrix.org" : "Matrix"}
-      </a>
+      </ExternalLink>
     </div>
   );
 }

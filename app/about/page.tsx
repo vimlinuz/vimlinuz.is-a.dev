@@ -1,3 +1,4 @@
+import ExternalLink from "../components/ExternalLink";
 import Page from "../components/Page";
 import Image from "next/image";
 import Contact from "../components/Contact";
@@ -17,12 +18,12 @@ export default function About() {
         <div>
           <h1 className="font-semibold tracking-[-0.3px] text-ink text-base/[26px] wide:text-lg/[26px]">
             Santosh Shrestha{" "}
-            <a
+            <ExternalLink
               className="inline-block font-mono text-[13px]/[1.6] font-normal text-aqua hover:text-lavender"
               href={github}
             >
               @vimlinuz
-            </a>
+            </ExternalLink>
           </h1>
           Nepal · BSc CSIT student
         </div>
@@ -76,9 +77,12 @@ export default function About() {
           mdwatch. I also contribute fixes to tools I use, from desktop controls
           in Noctalia to plugins for my editor.
         </p>
-        <a className="block text-aqua hover:text-lavender" href={contributions}>
+        <ExternalLink
+          className="block text-aqua hover:text-lavender"
+          href={contributions}
+        >
           View GitHub contributions ↗
-        </a>
+        </ExternalLink>
       </section>
       <section className="mt-8 border-t border-line pt-4 wide:mt-11">
         <h2>Contact</h2>
