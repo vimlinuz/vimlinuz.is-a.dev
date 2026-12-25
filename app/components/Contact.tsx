@@ -1,7 +1,8 @@
+import EmailReveal from "./EmailReveal";
 import ExternalLink from "./ExternalLink";
 import { SiDiscord, SiGithub, SiMatrix } from "react-icons/si";
 import { LuMail } from "react-icons/lu";
-import { github, email, matrix, discord } from "../links";
+import { github, matrix, discord } from "../links";
 export default function Contact({ full = false }: { full?: boolean }) {
   const link = full
     ? "flex items-center justify-center gap-2 max-wide:min-h-11 max-wide:min-w-11"
@@ -29,10 +30,10 @@ export default function Contact({ full = false }: { full?: boolean }) {
         <SiGithub size={16} aria-hidden="true" />
         <span className={label}>GitHub</span>
       </ExternalLink>
-      <a className={link} href={"mailto:" + email}>
+      <span className="flex items-center gap-2 max-wide:order-last max-wide:w-full">
         <LuMail size={16} aria-hidden="true" />
-        <span className={label}>{full ? email : "Email"}</span>
-      </a>
+        <EmailReveal />
+      </span>
       <ExternalLink className={link} href={matrix}>
         <SiMatrix size={16} aria-hidden="true" />
         <span className={label}>{full ? "@vimlinuz:matrix.org" : "Matrix"}</span>

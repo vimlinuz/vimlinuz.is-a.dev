@@ -3,7 +3,7 @@ import Script from "next/script";
 import type { Metadata } from "next";
 import { inter, mono, script } from "./fonts";
 import Header from "./components/Header";
-import { github, email, ring } from "./links";
+import { github, ring } from "./links";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -35,7 +35,6 @@ export default function RootLayout({
               className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-[13px] font-medium wide:gap-5"
             >
               <ExternalLink href={github}>GitHub</ExternalLink>
-              <a href={"mailto:" + email}>Email</a>
               <ExternalLink href={github + "/vimlinuz.is-a.dev"}>
                 Website source
               </ExternalLink>
