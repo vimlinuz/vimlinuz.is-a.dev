@@ -1,53 +1,89 @@
-"use client";
-
-import { useRef } from "react";
-import Link from "next/link";
-
-interface InfoData {
-  label: string;
-  value: string;
-  highlight?: boolean;
-  url?: string;
-}
-
+import Page from "../components/Page";
+import Image from "next/image";
+import Contact from "../components/Contact";
+import { contributions, github } from "../links";
+export const metadata = { title: "About" };
 export default function About() {
-  const infoData: InfoData[] = [
-    { label: "", value: "" },
-    {
-      label: "",
-      value:
-        "I want to be a systems programmer driven by curiosity for how things work under the hood." +
-        "I enjoy building CLI tools, scripting, contributing in open-source porgrams and shaping efficient workflows through a fully customized Linux environment." +
-        "Currently pursuing BSc in CSIT, I spend much of my time learning through hands-on experimentation-configuring Linux with Hyprland, maintaining a minimal yet powerful setup with Neovim, nu, and tmux." +
-        "When I'm not programming, you'll find me obsessively ricing my setup, tweaking configurations, and tinkering with my system to squeeze out every millisecond of performance.",
-    },
-    { label: "", value: "" },
-    {
-      label: "GitHub:",
-      value: "https://github.com/vimlinuz",
-      highlight: true,
-      url: "https://github.com/vimlinuz",
-    },
-    { label: "Website:", value: "well", highlight: true },
-    { label: "Email:", value: "username [at] gmail.com", highlight: true },
-    { label: "Discord:", value: "vimlinuz", highlight: true },
-    {
-      label: "Matrix:",
-      value: "@vimlinuz:matrix.org",
-      highlight: true,
-      url: "https://matrix.to/#/@vimlinuz:matrix.org",
-    },
-  ];
-
   return (
-    <div className="container about-page">
-      <div className="terminal-buttons">
-        <Link href="/" className="btn close" style={{ textDecoration: "none" }}>
-          <i className="fa-solid fa-xmark"></i>
-        </Link>
+    <Page>
+      <div className="flex items-center gap-3.5 border-b border-line pb-6 text-sm/[1.6] wide:gap-[18px] wide:pb-8">
+        <Image
+          className="w-[46px] rounded-full outline outline-offset-2 outline-white/22 wide:w-14"
+          src="/vimlinuz.png"
+          width={56}
+          height={56}
+          alt=""
+        />
+        <div>
+          <h1 className="font-semibold tracking-[-0.3px] text-ink text-base/[26px] wide:text-lg/[26px]">
+            Santosh Shrestha{" "}
+            <a
+              className="inline-block font-mono text-[13px]/[1.6] font-normal text-aqua hover:text-lavender"
+              href={github}
+            >
+              @vimlinuz
+            </a>
+          </h1>
+          Nepal · BSc CSIT student
+        </div>
       </div>
-      <h1 className="name">About</h1>
-      <div className="header"></div>
-    </div>
+      <div className="mt-8 max-w-[66ch] space-y-4 wide:mt-11">
+        <p className="text-base/[1.6] text-ink">
+          I’ve always been curious about what happens between pressing a key and
+          seeing bytes land on disk. That curiosity drew me to Linux and
+          eventually led me to write my own systems tools.
+        </p>
+        <p>
+          When I’m not studying for my BSc CSIT degree, I enjoy building
+          command-line utilities in Rust, refining my NixOS configuration, and
+          finding ways to do more from the keyboard.
+        </p>
+      </div>
+      <div className="mt-8 grid gap-8 wide:mt-11 wide:grid-cols-2 wide:gap-10">
+        <section>
+          <h2>Interests</h2>
+          <ul className="space-y-2 text-base/[1.6] text-ink">
+            {[
+              "Systems programming",
+              "Operating systems",
+              "Rust",
+              "Linux and NixOS",
+              "Developer tooling",
+              "Open-source software",
+            ].map((item) => (
+              <li
+                className="before:mr-2.5 before:inline-block before:size-[7px] before:rounded-full before:bg-aqua before:align-middle even:before:bg-lavender nth-3:before:bg-coral"
+                key={item}
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2>Currently</h2>
+          <p>
+            Exploring networking and async I/O in Rust, experimenting with
+            WebAssembly for browser tools, and polishing my Niri and NixOS setup
+            for everyday use.
+          </p>
+        </section>
+      </div>
+      <section className="mt-8 max-w-[66ch] space-y-4 wide:mt-11">
+        <h2>Open source</h2>
+        <p>
+          I maintain packages in Nixpkgs, including my Markdown previewer,
+          mdwatch. I also contribute fixes to tools I use, from desktop controls
+          in Noctalia to plugins for my editor.
+        </p>
+        <a className="block text-aqua hover:text-lavender" href={contributions}>
+          View GitHub contributions ↗
+        </a>
+      </section>
+      <section className="mt-8 border-t border-line pt-4 wide:mt-11">
+        <h2>Contact</h2>
+        <Contact full />
+      </section>
+    </Page>
   );
 }

@@ -19,25 +19,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
-        />
-      </head>
-      <body
-        className={[inter.variable, mono.variable, script.variable].join(" ")}
-      >
+    <html
+      lang="en"
+      className={[inter.variable, mono.variable, script.variable].join(" ")}
+    >
+      <body className="flex min-h-svh flex-col bg-[linear-gradient(135deg,#0f0f23,#1a1a2e_52%,#16213e)] font-sans text-[15px]/[1.6] text-muted scheme-dark before:pointer-events-none before:fixed before:inset-0 before:bg-[url(/stars.svg)] before:bg-size-[100%_100%] before:opacity-55 motion-safe:before:animate-twinkle">
         <Header />
         {children}
-        <footer>
-          <div className="wrap bar">
+        <footer className="border-t border-line text-sm/[1.6]">
+          <div className="mx-auto flex max-w-[840px] flex-col-reverse items-center justify-between gap-4 px-5 py-6 wide:flex-row wide:px-6">
             <span>© {new Date().getFullYear()} Santosh Shrestha</span>
-            <nav aria-label="Footer">
+            <nav
+              aria-label="Footer"
+              className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-[13px] font-medium wide:gap-5"
+            >
               <a href={github}>GitHub</a>
               <a href={"mailto:" + email}>Email</a>
               <a href={github + "/vimlinuz.is-a.dev"}>Website source</a>

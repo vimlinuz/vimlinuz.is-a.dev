@@ -1,4 +1,5 @@
 "use client";
+import { Wordmark } from "./Wordmark";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
@@ -10,6 +11,7 @@ export default function Header() {
   const toggle = useRef<HTMLButtonElement>(null);
   return (
     <header
+      className="relative z-10 border-b border-line"
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           setOpen(false);
@@ -20,15 +22,12 @@ export default function Header() {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
     >
-      <div className="wrap bar">
-        <Link
-          className="brand gradient"
-          href="/"
-          onClick={() => setOpen(false)}
-        >
-          vimlinuz
+      <div className="mx-auto flex max-w-[840px] items-center justify-between px-5 py-4 wide:px-6 wide:py-5">
+        <Link className="text-[28px]/8" href="/" onClick={() => setOpen(false)}>
+          <Wordmark />
         </Link>
         <button
+          className="grid size-10 cursor-pointer place-items-center border border-white/13 bg-panel text-ink hover:border-lavender hover:text-lavender wide:hidden"
           ref={toggle}
           type="button"
           aria-label="Toggle navigation"
@@ -48,12 +47,18 @@ export default function Header() {
             />
           </svg>
         </button>
-        <nav id="navigation" aria-label="Main" className={open ? "open" : ""}>
-          {["Home", "About", "Projects"].map((label) => {
+        <nav
+          id="navigation"
+          aria-label="Main"
+          data-open={open}
+          className="absolute inset-x-0 top-full hidden flex-col border-y border-line bg-[#14142a] px-5 py-3 text-sm/[1.6] font-medium shadow-xl data-[open=true]:flex wide:static wide:flex wide:flex-row wide:items-center wide:gap-7 wide:border-0 wide:bg-transparent wide:p-0 wide:shadow-none [&_a]:py-3 wide:[&_a]:py-0"
+        >
+          {["Home", "About", "Projects", "Uses"].map((label) => {
             const href = label === "Home" ? "/" : "/" + label.toLowerCase();
             return (
               <Link
                 key={href}
+                className="aria-[current=page]:text-lavender aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
                 href={href}
                 onClick={() => setOpen(false)}
                 aria-current={path === href ? "page" : undefined}
