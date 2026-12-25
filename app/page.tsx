@@ -23,10 +23,8 @@ export default async function Home() {
         <Wordmark />
       </h1>
       <p className="max-w-prose text-base/[26px] text-pretty">
-        Hey there, I’m Santosh, a developer from Nepal interested in systems
-        programming, Linux, and open source. I build tools in Rust, contribute
-        to Nixpkgs, and spend an unreasonable amount of time configuring my
-        computer.
+        Hey there, I’m Santosh. I spend most of my time in a Linux terminal
+        and have a habit of turning minor inconveniences into weekend projects.
       </p>
       <figure className="max-w-[54ch] space-y-2 text-balance">
         <p className="text-xs text-lavender">

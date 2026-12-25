@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://vimlinuz.is-a.dev"),
   title: { default: "Santosh Shrestha · vimlinuz", template: "%s · vimlinuz" },
   description:
-    "Santosh Shrestha, a developer from Nepal building Rust tools and contributing to Nixpkgs.",
+    "Santosh Shrestha (@vimlinuz) builds command-line tools in Rust and maintains packages in Nixpkgs.",
   openGraph: { images: "/vimlinuz.png" },
 };
 
