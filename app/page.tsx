@@ -7,7 +7,7 @@ import NixWebring from "./components/NixWebring";
 
 export default async function Home() {
   await connection();
-  const { bio } = quotes[randomInt(quotes.length)];
+  const { quote } = quotes[randomInt(quotes.length)];
 
   return (
     <main className="mx-auto flex w-full max-w-[840px] flex-1 flex-col items-center justify-center gap-6 px-5 py-10 text-center wide:gap-8 wide:px-6 wide:py-12">
@@ -33,7 +33,7 @@ export default async function Home() {
           Someone said this a while back, and it stuck with me.
         </figcaption>
         <blockquote className="text-[15px]/6 text-ink italic">
-          “{bio}”
+          “{quote}”
         </blockquote>
       </figure>
       <NixWebring />
