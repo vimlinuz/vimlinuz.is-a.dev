@@ -25,19 +25,17 @@ export default function About() {
               @vimlinuz
             </ExternalLink>
           </h1>
-          Nepal · BSc CSIT student
         </div>
       </div>
       <div className="mt-8 max-w-[66ch] space-y-4 wide:mt-11">
         <p className="text-base/[1.6] text-ink">
-          I’ve always been curious about what happens between pressing a key and
-          seeing bytes land on disk. That curiosity drew me to Linux and
-          eventually led me to write my own systems tools.
+          I’m currently a BSc CSIT student in Nepal. I’ve always been curious
+          about what happens between pressing a key and seeing bytes land on
+          disk. That curiosity drew me to Linux and systems programming.
         </p>
         <p>
-          When I’m not studying for my BSc CSIT degree, I enjoy building
-          command-line utilities in Rust, refining my NixOS configuration, and
-          finding ways to do more from the keyboard.
+          Outside of class, I build command-line tools in Rust, tinker with my
+          NixOS configuration, and look for ways to do more from the keyboard.
         </p>
       </div>
       <div className="mt-8 grid gap-8 wide:mt-11 wide:grid-cols-2 wide:gap-10">
