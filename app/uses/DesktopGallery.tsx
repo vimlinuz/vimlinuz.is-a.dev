@@ -21,34 +21,44 @@ export default function DesktopGallery() {
 
   return (
     <figure className="rounded-[14px] border border-white/10 bg-panel p-2.5">
-      <div className="aspect-video overflow-hidden rounded-lg bg-black">
-        {capture ? (
-          <a
-            href={"/nixos/" + capture[0] + ".webp"}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={"Open full size: " + capture[1]}
-          >
-            <Image
-              src={"/nixos/" + capture[0] + ".webp"}
-              alt={capture[1]}
-              width={1920}
-              height={1080}
-              sizes="(max-width: 840px) 94vw, 770px"
-              loading="eager"
+      <div className="relative isolate">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-0.5 -z-10 rounded-xl bg-linear-to-br from-aqua via-cyan-500 to-lavender opacity-45 blur-lg wide:blur-2xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-0.5 -z-10 rounded-xl bg-linear-to-br from-lavender via-indigo-500 to-aqua opacity-50 blur-md motion-safe:animate-gallery-glow wide:blur-xl"
+        />
+        <div className="aspect-video overflow-hidden rounded-lg bg-black ring-1 ring-white/20">
+          {capture ? (
+            <a
+              href={"/nixos/" + capture[0] + ".webp"}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={"Open full size: " + capture[1]}
+            >
+              <Image
+                src={"/nixos/" + capture[0] + ".webp"}
+                alt={capture[1]}
+                width={1920}
+                height={1080}
+                sizes="(max-width: 840px) 94vw, 770px"
+                loading="eager"
+              />
+            </a>
+          ) : (
+            <video
+              className="size-full"
+              controls
+              playsInline
+              autoPlay
+              muted
+              aria-label="NixOS desktop walkthrough"
+              src="/nixos/walkthrough.webm"
             />
-          </a>
-        ) : (
-          <video
-            className="size-full"
-            controls
-            playsInline
-            autoPlay
-            muted
-            aria-label="NixOS desktop walkthrough"
-            src="/nixos/walkthrough.webm"
-          />
-        )}
+          )}
+        </div>
       </div>
       <figcaption className="flex flex-wrap items-center justify-between gap-2 px-1 py-3 text-sm">
         <span aria-live="polite">
@@ -82,7 +92,7 @@ export default function DesktopGallery() {
             aria-pressed={selected === index}
             title={label}
             onClick={() => setSelected(index)}
-            className="cursor-pointer overflow-hidden rounded-md border border-white/10 opacity-70 hover:opacity-100 aria-pressed:border-aqua aria-pressed:opacity-100"
+            className="cursor-pointer overflow-hidden rounded-md border border-white/10 opacity-70 transition-[opacity,border-color,box-shadow] duration-300 hover:opacity-100 aria-pressed:border-aqua aria-pressed:opacity-100 aria-pressed:shadow-[0_0_12px_#4ecdc467] motion-reduce:transition-none"
           >
             <Image
               src={"/nixos/" + file + ".webp"}

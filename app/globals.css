@@ -10,6 +10,7 @@
   --color-coral: #ff6b6b;
   --color-line: #ffffff14;
   --color-panel: #1a1a2e66;
+  --animate-gallery-glow: galleryGlow 4s ease-in-out infinite alternate;
   --animate-twinkle: twinkle 6s ease-in-out infinite alternate;
   --animate-wordmark: gradientShift 3s ease-in-out infinite;
   --animate-nix: nixPulseRotate 4s ease-in-out infinite;
@@ -88,5 +89,14 @@
   }
   100% {
     transform: scale(1.3) rotate(360deg);
+  }
+}
+
+@keyframes galleryGlow {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 0.85;
   }
 }
