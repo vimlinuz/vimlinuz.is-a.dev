@@ -1,31 +1,32 @@
+import SetupIcon, { type SetupIconName } from "./SetupIcon";
 import ExternalLink from "../components/ExternalLink";
 import Page from "../components/Page";
 import DesktopGallery from "./DesktopGallery";
 import { github } from "../links";
 export const metadata = { title: "Uses" };
 const config = github + "/nixos";
-const setup: Record<string, [string, string, string, string?][]> = {
+const setup: Record<string, [SetupIconName, string, string, string?][]> = {
   System: [
     [
-      "❄",
+      "nix",
       "NixOS",
       "I can rebuild my Linux system from a single configuration.",
       "https://nixos.org/",
     ],
     [
-      "⌘",
+      "nix",
       "Nix Flakes",
       "Pinned dependencies and a separate development shell for each project.",
       config + "/blob/HEAD/flake.nix",
     ],
     [
-      "⌂",
+      "home",
       "Home Manager",
       "Manages my dotfiles, shell environment, and user services.",
       "https://github.com/nix-community/home-manager",
     ],
     [
-      "◫",
+      "niri",
       "Niri",
       "A scrollable tiling Wayland compositor for navigating windows by keyboard.",
       "https://github.com/YaLTeR/niri",
@@ -33,57 +34,61 @@ const setup: Record<string, [string, string, string, string?][]> = {
   ],
   Development: [
     [
-      "✎",
+      "neovim",
       "Neovim",
       "My daily editor for code and notes.",
       "https://neovim.io/",
     ],
     [
-      "⊟",
+      "tmux",
       "tmux",
       "Persistent sessions and quick project switching with tmux-sm.",
       github + "/tmux-sm",
     ],
     [
-      "▣",
+      "nushell",
       "Nushell",
       "Lets me filter and sort structured data right in the shell.",
       "https://www.nushell.sh/",
     ],
     [
-      "⎇",
+      "git",
       "Git",
       "I keep my projects and system configuration under version control.",
       "https://git-scm.com/",
     ],
     [
-      "⚙",
+      "rust",
       "Rust",
       "My go-to language for CLI tools, local servers, and systems experiments.",
       "https://rust-lang.org/",
     ],
   ],
   Hardware: [
-    ["▱", "Laptop", "Lenovo IdeaPad 3 15ITL6"],
-    ["▦", "Processor", "11th Gen Intel Core i5-1155G7"],
-    ["▤", "Memory", "16 GB RAM"],
-    ["▥", "Storage", "512 GB NVMe SSD"],
+    ["laptop", "Laptop", "Lenovo IdeaPad 3 15ITL6"],
+    ["cpu", "Processor", "11th Gen Intel Core i5-1155G7"],
+    ["memory", "Memory", "16 GB RAM"],
+    ["storage", "Storage", "512 GB NVMe SSD"],
   ],
   Appearance: [
-    ["Aa", "Fonts", "JetBrains Mono for technical details, Inter for reading."],
     [
-      "◐",
+      "fonts",
+      "Fonts",
+      "JetBrains Mono for technical details, Inter for reading.",
+    ],
+    [
+      "palette",
       "Color scheme",
       "Midnight navy with lavender, turquoise, and coral accents.",
     ],
     [
-      "▧",
+      "wallpaper",
       "Wallpaper",
       "My desktop wallpaper and Niri panel.",
       config + "/blob/HEAD/docs/screenshots.md",
     ],
     [
-      "➣",
+      "cursor",
       "Cursor theme",
       "Night Diamond, a cursor theme I packaged for NixOS.",
       "https://github.com/NixOS/nixpkgs/pull/445728",
@@ -100,13 +105,7 @@ export default function Uses() {
         className="mt-4 mb-9 flex w-fit items-center gap-2 border border-white/13 bg-panel px-4 py-2 text-[13px] font-medium text-ink hover:border-lavender hover:bg-lavender/6 hover:text-lavender"
         href={config}
       >
-        <svg
-          className="size-4 fill-none stroke-current stroke-[1.7] text-lavender [stroke-linejoin:round]"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path d="M2 19V5h7l3 3h9v3M2 19l4-8h17l-4 8Z" />
-        </svg>
+        <SetupIcon name="github" />
         NixOS config on GitHub ↗
       </ExternalLink>
       <DesktopGallery />
@@ -117,12 +116,7 @@ export default function Uses() {
             {items.map(([icon, name, description, href]) => {
               const content = (
                 <>
-                  <span
-                    className="w-[21px] flex-none text-center text-lg/[22px] text-aqua group-even:text-lavender"
-                    aria-hidden="true"
-                  >
-                    {icon}
-                  </span>
+                  <SetupIcon name={icon} />
                   <div>
                     <h3 className="text-base/6">{name}</h3>
                     {description}
