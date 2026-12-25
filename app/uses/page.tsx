@@ -1,6 +1,6 @@
 import ExternalLink from "../components/ExternalLink";
 import Page from "../components/Page";
-import Image from "next/image";
+import DesktopGallery from "./DesktopGallery";
 import { github } from "../links";
 export const metadata = { title: "Uses" };
 const config = github + "/nixos";
@@ -109,17 +109,7 @@ export default function Uses() {
         </svg>
         NixOS config on GitHub ↗
       </ExternalLink>
-      <div className="overflow-hidden rounded-[14px] border border-white/10 bg-panel p-[9px]">
-        <Image
-          className="h-auto w-full rounded-lg"
-          src="/desk.webp"
-          alt="Illustration of a dark desk with a code editor open"
-          width={1376}
-          height={768}
-          sizes="(max-width: 830px) 94vw, 772px"
-          preload
-        />
-      </div>
+      <DesktopGallery />
       {Object.entries(setup).map(([title, items]) => (
         <section className="mt-8 wide:mt-11" key={title}>
           <h2>{title}</h2>
