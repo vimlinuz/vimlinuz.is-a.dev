@@ -63,9 +63,9 @@ export default function About() {
         <section>
           <h2>Currently</h2>
           <p>
-            Exploring networking and async I/O in Rust, experimenting with
-            WebAssembly for browser tools, and polishing my Niri and NixOS setup
-            for everyday use.
+            Exploring deep learning and NLP, learning how modern language models
+            work, experimenting with Transformers, attention mechanisms, and
+            fine-tuning pretrained models using PyTorch.
           </p>
         </section>
       </div>
