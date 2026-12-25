@@ -1,78 +1,73 @@
 "use client";
-import ExternalLink from "./ExternalLink";
-import { Wordmark } from "./Wordmark";
+
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
 import { contributions } from "../links";
+import ExternalLink from "./ExternalLink";
+
+const pages = [
+  {
+    href: "/",
+    label: "Home",
+  },
+  {
+    href: "/about",
+    label: "About",
+  },
+  {
+    href: "/projects",
+    label: "Projects",
+  },
+  {
+    href: "/uses",
+    label: "Uses",
+  },
+];
 
 export default function Header() {
   const path = usePathname();
-  const [open, setOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
+
   return (
-    <header
-      className="relative z-10 border-b border-line"
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
-          setOpen(false);
-          toggle.current?.focus();
-        }
-      }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-      }}
-    >
-      <div className="mx-auto flex max-w-[840px] items-center justify-between px-5 py-4 wide:px-6 wide:py-5">
-        <Link className="text-[28px]/8" href="/" onClick={() => setOpen(false)}>
-          <Wordmark />
-        </Link>
-        <button
-          className="grid size-10 cursor-pointer place-items-center border border-white/13 bg-panel text-ink hover:border-lavender hover:text-lavender wide:hidden"
-          ref={toggle}
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded={open}
-          aria-controls="navigation"
-          onClick={() => setOpen(!open)}
+    <header className="border-b border-line">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex items-center justify-center gap-2 px-2 py-2 text-[13px] font-medium sm:gap-2.5 sm:py-3"
+      >
+        <div className="flex items-center rounded-full border border-white/10 bg-black/15 p-1 shadow-sm">
+          {pages.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={path === href ? "page" : undefined}
+              className="grid min-h-11 min-w-11 place-items-center rounded-full px-1.5 text-slate-300 hover:bg-white/6 hover:text-ink focus-visible:bg-white/6 focus-visible:outline-offset-0 active:bg-white/10 aria-[current=page]:bg-lavender/15 aria-[current=page]:text-[#dbc0ff] aria-[current=page]:inset-ring aria-[current=page]:inset-ring-lavender/25 motion-reduce:transition-none min-[370px]:px-2.5 min-[440px]:px-4 sm:min-h-9 sm:px-4"
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
+        <ExternalLink
+          href={contributions}
+          aria-label="Open source contributions on GitHub"
+          title="Open source contributions on GitHub"
+          className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-white/12 bg-white/4 text-ink hover:border-aqua/40 hover:bg-aqua/8 hover:text-aqua focus-visible:border-aqua active:bg-aqua/15 motion-reduce:transition-none min-[560px]:px-3 sm:min-h-9"
         >
+          <Image src="/github.svg" alt="" width={16} height={16} />
+          <span className="hidden min-[560px]:inline">Open Source</span>
           <svg
-            width="20"
-            height="20"
+            className="hidden size-4 min-[560px]:block"
             viewBox="0 0 20 20"
+            fill="none"
             stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden="true"
           >
-            <path
-              d={open ? "M3 3L17 17M3 17L17 3" : "M2 5H18M2 10H18M2 15H18"}
-            />
+            <path d="M5 15 15 5M6 5h9v9" />
           </svg>
-        </button>
-        <nav
-          id="navigation"
-          aria-label="Main"
-          data-open={open}
-          className="absolute inset-x-0 top-full hidden flex-col border-y border-line bg-[#14142a] px-5 py-3 text-sm/[1.6] font-medium shadow-xl data-[open=true]:flex wide:static wide:flex wide:flex-row wide:items-center wide:gap-7 wide:border-0 wide:bg-transparent wide:p-0 wide:shadow-none [&_a]:py-3 wide:[&_a]:py-0"
-        >
-          {["Home", "About", "Projects", "Uses"].map((label) => {
-            const href = label === "Home" ? "/" : "/" + label.toLowerCase();
-            return (
-              <Link
-                key={href}
-                className="aria-[current=page]:text-lavender aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
-                href={href}
-                onClick={() => setOpen(false)}
-                aria-current={path === href ? "page" : undefined}
-              >
-                {label}
-              </Link>
-            );
-          })}
-          <ExternalLink href={contributions} onClick={() => setOpen(false)}>
-            Open Source ↗
-          </ExternalLink>
-        </nav>
-      </div>
+        </ExternalLink>
+      </nav>
     </header>
   );
 }

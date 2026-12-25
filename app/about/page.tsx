@@ -86,6 +86,10 @@ export default function About() {
       </section>
       <section className="mt-8 border-t border-line pt-4 wide:mt-11">
         <h2>Contact</h2>
+        <p className="mb-5 max-w-[66ch]">
+          Want to talk about Linux, Rust, or something you’re building?
+          I prefer Discord.
+        </p>
         <Contact full />
       </section>
     </Page>
