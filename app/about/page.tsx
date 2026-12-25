@@ -84,16 +84,11 @@ export default function About() {
       <section className="mt-8 max-w-[66ch] space-y-4 wide:mt-11">
         <h2>Open source</h2>
         <p>
-          I maintain mdwatch in Nixpkgs and have packaged plugins for Neovim
-          and tmux. I also fixed a small but confusing detail in{" "}
-          <ExternalLink
-            className="text-aqua"
-            href="https://github.com/noctalia-dev/noctalia/pull/5225"
-          >
-            Noctalia’s network menu
-          </ExternalLink>
-          . When Wi-Fi is off, it now says so instead of telling you there
-          are no networks nearby.
+          My open-source contributions mostly revolve around the Linux
+          ecosystem, developer tooling, and NixOS. It usually starts with
+          something bothering me enough to look at the source code. Sometimes
+          I find a workaround, sometimes I learn something new, and
+          occasionally I end up opening a pull request.
         </p>
         <ExternalLink
           className="block text-aqua hover:text-lavender"
