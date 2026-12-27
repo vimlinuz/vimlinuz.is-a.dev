@@ -3,23 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import {
-  LuHouse,
-  LuUser,
-  LuFolderOpen,
-  LuTerminal,
-  LuChevronRight,
-} from "react-icons/lu";
+import { LuChevronRight } from "react-icons/lu";
 import { FaGithub } from "react-icons/fa";
 import { contributions } from "../links";
 import ExternalLink from "./ExternalLink";
 
-const pages = [
-  { href: "/", label: "Home", icon: LuHouse },
-  { href: "/about", label: "About", icon: LuUser },
-  { href: "/projects", label: "Projects", icon: LuFolderOpen },
-  { href: "/uses", label: "Uses", icon: LuTerminal },
-];
+import { pages } from "./navigation";
 
 const item =
   "group relative h-11 shrink-0 lg:w-full items-center rounded-full px-3 text-slate-300 hover:bg-white/10 hover:text-ink aria-[current=page]:bg-[#c9beff] aria-[current=page]:text-[#1b0062]";

@@ -3,6 +3,7 @@ import Script from "next/script";
 import type { Metadata } from "next";
 import { inter, mono, script } from "./fonts";
 import Header from "./components/Header";
+import PageMotion from "./components/PageMotion";
 import { github, ring } from "./links";
 import "./globals.css";
 
@@ -26,7 +27,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-svh flex-col bg-[linear-gradient(135deg,#0f0f23,#1a1a2e_52%,#16213e)] font-sans text-[15px]/[1.6] text-muted scheme-dark">
         <Header />
-        {children}
+        <PageMotion>{children}</PageMotion>
         <footer className="border-t border-line text-sm/[1.6]">
           <div className="mx-auto flex max-w-[840px] flex-col-reverse items-center justify-between gap-4 px-5 py-6 wide:flex-row wide:px-6">
             <span>© {new Date().getFullYear()} Santosh Shrestha</span>
