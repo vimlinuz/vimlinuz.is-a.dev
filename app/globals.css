@@ -94,3 +94,13 @@
     opacity: 0.85;
   }
 }
+
+@media (width < 64rem) {
+  body {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+
+  html {
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+}
