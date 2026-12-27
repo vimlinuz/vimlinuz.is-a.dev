@@ -24,7 +24,7 @@ export default function RootLayout({
       lang="en"
       className={[inter.variable, mono.variable, script.variable].join(" ")}
     >
-      <body className="flex min-h-svh flex-col bg-[linear-gradient(135deg,#0f0f23,#1a1a2e_52%,#16213e)] font-sans text-[15px]/[1.6] text-muted scheme-dark before:pointer-events-none before:fixed before:inset-0 before:bg-[url(/stars.svg)] before:bg-size-[100%_100%] before:opacity-55 motion-safe:before:animate-twinkle">
+      <body className="flex min-h-svh flex-col bg-[linear-gradient(135deg,#0f0f23,#1a1a2e_52%,#16213e)] font-sans text-[15px]/[1.6] text-muted scheme-dark">
         <Header />
         {children}
         <footer className="border-t border-line text-sm/[1.6]">

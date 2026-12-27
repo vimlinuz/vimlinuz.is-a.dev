@@ -11,7 +11,6 @@
   --color-line: #ffffff14;
   --color-panel: #1a1a2e66;
   --animate-gallery-glow: galleryGlow 4s ease-in-out infinite alternate;
-  --animate-twinkle: twinkle 6s ease-in-out infinite alternate;
   --animate-wordmark: gradientShift 3s ease-in-out infinite;
   --animate-nix: nixPulseRotate 4s ease-in-out infinite;
   --animate-nix-spin: nixSpinGlow 1s linear infinite;
@@ -40,11 +39,6 @@
   }
 }
 
-@keyframes twinkle {
-  to {
-    opacity: 0.9;
-  }
-}
 
 @keyframes gradientShift {
   0%,
