@@ -23,6 +23,11 @@
 }
 
 @layer base {
+  html {
+    background-color: #0f0f23;
+    color-scheme: dark;
+  }
+
   a,
   button {
     @apply transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aqua;
