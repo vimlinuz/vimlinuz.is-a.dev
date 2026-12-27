@@ -3,6 +3,7 @@ import Script from "next/script";
 import type { Metadata } from "next";
 import { inter, mono, script } from "./fonts";
 import Header from "./components/Header";
+import Particles from "./components/Particles";
 import PageMotion from "./components/PageMotion";
 import { github, ring } from "./links";
 import "./globals.css";
@@ -26,6 +27,7 @@ export default function RootLayout({
       className={[inter.variable, mono.variable, script.variable].join(" ")}
     >
       <body className="flex min-h-svh flex-col bg-[linear-gradient(135deg,#0f0f23,#1a1a2e_52%,#16213e)] font-sans text-[15px]/[1.6] text-muted scheme-dark">
+        <Particles />
         <Header />
         <PageMotion>{children}</PageMotion>
         <footer className="border-t border-line text-sm/[1.6]">

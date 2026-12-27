@@ -27,6 +27,10 @@
     color-scheme: dark;
   }
 
+  body {
+    isolation: isolate;
+  }
+
   a,
   button {
     @apply transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aqua;
@@ -42,7 +46,6 @@
     @apply mb-4 text-[22px]/[30px];
   }
 }
-
 
 @keyframes gradientShift {
   0%,
