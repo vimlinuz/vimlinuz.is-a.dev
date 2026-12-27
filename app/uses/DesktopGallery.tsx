@@ -21,16 +21,12 @@ export default function DesktopGallery() {
 
   return (
     <figure className="rounded-[14px] border border-white/10 bg-panel p-2.5">
-      <div className="relative isolate">
+      <div className="relative isolate rounded-xl bg-linear-to-br from-[#bda4ff] via-[#454578] to-[#66e6d4] p-px">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-0.5 -z-10 rounded-xl bg-linear-to-br from-aqua via-cyan-500 to-lavender opacity-45 blur-lg wide:blur-2xl"
+          className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-linear-to-br from-[#9865ff] via-[#32367e] to-[#32c6bc] opacity-40 blur-xl"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-0.5 -z-10 rounded-xl bg-linear-to-br from-lavender via-indigo-500 to-aqua opacity-50 blur-md motion-safe:animate-gallery-glow wide:blur-xl"
-        />
-        <div className="aspect-video overflow-hidden rounded-lg bg-black ring-1 ring-white/20">
+        <div className="aspect-video overflow-hidden rounded-[11px] bg-black">
           {capture ? (
             <a
               href={"/nixos/" + capture[0] + ".webp"}
