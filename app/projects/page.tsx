@@ -9,53 +9,44 @@ const projects = [
   {
     name: "mdwatch",
     description:
-      "Preview Markdown in your browser as you write. Save your file and the page refreshes automatically.",
+      "Write Markdown in your editor. Every time you save, mdwatch refreshes the preview in your browser.",
     language: "Rust",
-    accent: "text-aqua",
     link: { label: "Install", anchor: "#installation" },
   },
   {
     name: "tmux-sm",
     description:
-      "Find, preview, and switch tmux sessions from a fuzzy-search popup.",
+      "Type part of a directory name to jump into a tmux session there.",
     language: "Shell",
-    accent: "text-[#78dbab]",
   },
   {
     name: "rmxt",
-    description:
-      "Move files to the trash from the command line and restore them when you need them.",
+    description: "Trash and restore files from the command line.",
     language: "Rust",
-    accent: "text-[#ff9989]",
     link: { label: "Docs", anchor: "#readme" },
   },
   {
     name: "crane-rs",
     description:
-      "Share files across your local network with a self-hosted server and a web interface.",
+      "Share files over your local network through a self-hosted web interface.",
     language: "Rust",
-    accent: "text-[#8cc5ff]",
   },
   {
     name: "rustylens",
     description:
       "Convert images directly in your browser with Rust and WebAssembly.",
     language: "Rust",
-    accent: "text-[#e4a7ee]",
   },
   {
     name: "nmtui",
     description:
-      "Manage network connections from a terminal interface built around NetworkManager.",
+      "A terminal interface for managing connections with NetworkManager.",
     language: "Rust",
-    accent: "text-[#f8c785]",
   },
   {
     name: "nixos",
-    description:
-      "My reproducible Linux setup, from system services to dotfiles, with NixOS and Home Manager.",
+    description: "My NixOS configuration and Home Manager dotfiles.",
     language: "Nix",
-    accent: "text-lavender",
     link: { label: "Flake setup", anchor: "#readme" },
   },
 ] as const;
@@ -78,10 +69,10 @@ const symbols = {
   ),
 };
 
-function ProjectIcon({ name, accent }: Project) {
+function ProjectIcon({ name }: Pick<Project, "name">) {
   return (
     <span
-      className={`grid size-10 shrink-0 place-items-center rounded-xl bg-current/8 ring-1 ring-current/15 ${accent}`}
+      className="grid size-6 shrink-0 place-items-center text-muted"
       aria-hidden="true"
     >
       {name === "tmux-sm" || name === "nixos" ? (
@@ -110,28 +101,23 @@ function MarkdownPreview() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative hidden w-[43%] self-stretch font-mono text-xs wide:block"
+      className="grid grid-cols-2 divide-x divide-line rounded-lg border border-line bg-black/15 text-sm leading-6"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(#4ecdc44d_1px,transparent_1px)] bg-size-[14px_14px] mask-radial-from-40%" />
-      <div className="absolute top-[14%] left-[4%] w-[64%] -rotate-6 rounded-xl border border-lavender/25 bg-[#1e1d38] px-4 py-4 shadow-xl transition-transform motion-safe:group-hover:-translate-x-1">
+      <div className="p-3 font-mono text-xs/6 wide:p-4">
         <div className="text-lavender"># Notes</div>
-        <div className="mt-3">- [x] Build</div>
+        <div>- [x] Build</div>
         <div>- [ ] Publish</div>
       </div>
-      <div className="absolute right-[5%] bottom-[10%] w-[54%] rotate-3 rounded-xl border border-aqua/25 bg-[#18283b] p-4 font-sans text-ink shadow-xl transition-transform motion-safe:group-hover:translate-x-1">
-        <div className="mb-2 border-b border-white/10 pb-1.5 text-base font-semibold">
-          Notes
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="grid size-3 place-items-center rounded-[3px] bg-aqua text-[10px]/3 text-slate-950">
-            ✓
-          </span>{" "}
-          Build
-        </div>
-        <div className="mt-1 flex items-center gap-2">
-          <span className="size-3 rounded-[3px] border border-muted" />
-          Publish
-        </div>
+      <div className="p-3 text-ink wide:p-4">
+        <div className="font-semibold">Notes</div>
+        {["Build", "Publish"].map((item) => (
+          <div key={item} className="flex items-center gap-2">
+            <span className="grid size-3 place-items-center rounded-[3px] border border-muted text-[10px]/3 not-empty:border-aqua not-empty:bg-aqua not-empty:text-black">
+              {item === "Build" && "✓"}
+            </span>
+            {item}
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -143,58 +129,52 @@ const languageColor = {
   Shell: "bg-aqua",
 };
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectEntry({ project }: { project: Project }) {
   const url = github + "/" + project.name;
   const featured = project.name === "mdwatch";
+
   return (
     <article
-      className={`group relative flex overflow-hidden rounded-2xl border border-white/10 bg-panel transition duration-200 hover:border-aqua/40 focus-within:border-aqua/60 motion-safe:hover:-translate-y-0.5 ${featured ? "col-span-full bg-linear-to-br from-aqua/8 to-lavender/5" : ""}`}
+      className={
+        featured
+          ? "relative mb-3 grid items-center gap-5 rounded-2xl border border-aqua/20 bg-aqua/5 p-4 wide:grid-cols-[1fr_46%] wide:gap-8 wide:p-6"
+          : "relative border-b border-line py-5"
+      }
     >
-      <div className="flex min-w-0 flex-1 flex-col p-5 wide:p-6">
-        <div className="flex items-center gap-3">
-          <ProjectIcon {...project} />
-          <h2 className="mb-0 font-mono text-lg/6 font-medium">
-            <ExternalLink
-              href={url}
-              aria-label={project.name + " on GitHub"}
-              className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-2xl focus-visible:after:inset-ring-2 focus-visible:after:inset-ring-aqua"
-            >
-              {project.name}
-            </ExternalLink>
-          </h2>
-          <svg
-            aria-hidden="true"
-            className="ml-auto size-5 fill-none stroke-current transition group-hover:text-aqua motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-            viewBox="0 0 24 24"
-            strokeWidth="1.6"
-            strokeLinecap="round"
+      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-1.5">
+        <ProjectIcon name={project.name} />
+        <h2 className="mb-0 font-mono text-lg/7 font-medium">
+          <ExternalLink
+            href={url}
+            aria-label={project.name + " on GitHub"}
+            className="group inline-flex items-center gap-2 after:absolute after:inset-0 focus-visible:text-aqua"
           >
-            <path d="M6 18 18 6M7 6h11v11" />
-          </svg>
-        </div>
-        <p className="mt-4 mb-5 flex-1 text-sm/[22px] text-pretty">
-          {project.description}
-        </p>
-        <div className="flex items-center gap-3 text-[13px]">
-          <span className="mr-auto flex items-center gap-2 font-mono">
+            {project.name}
             <span
-              className={`size-2 rounded-full ${languageColor[project.language]}`}
-            />
-            {project.language}
-          </span>
+              aria-hidden="true"
+              className="text-base text-muted group-hover:text-aqua"
+            >
+              ↗
+            </span>
+          </ExternalLink>
+        </h2>
+        <span className="flex items-center gap-2 font-mono text-xs">
+          <span
+            className={`size-2 rounded-full ${languageColor[project.language]}`}
+          />
+          {project.language}
+        </span>
+        <p className="col-span-full text-sm/[22px] text-pretty wide:col-start-2">
+          {project.description}{" "}
           {"link" in project && (
             <ExternalLink
-              className="relative z-10 px-1 py-1 text-aqua hover:underline"
+              className="relative inline-block min-h-6 text-aqua underline-offset-4 hover:underline"
               href={url + project.link.anchor}
             >
-              {project.link.label} ↗
+              {project.link.label}
             </ExternalLink>
           )}
-          <span className="flex items-center gap-1.5 py-1 text-ink">
-            <Image src="/github.svg" alt="" width={14} height={14} />
-            GitHub
-          </span>
-        </div>
+        </p>
       </div>
       {featured && <MarkdownPreview />}
     </article>
@@ -203,18 +183,22 @@ function ProjectCard({ project }: { project: Project }) {
 
 export default function Projects() {
   return (
-    <Page
-      title="Projects"
-      intro="Small command-line utilities, terminal interfaces, and system configurations built for everyday use."
-    >
-      <div className="mt-7 mb-9 grid gap-4 wide:mt-10 wide:mb-12 wide:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard key={project.name} project={project} />
-        ))}
-      </div>
-      <ExternalLink className="text-sm" href={github + "?tab=repositories"}>
-        View all repositories on GitHub ↗
-      </ExternalLink>
+    <Page>
+      <header className="mb-6 flex items-center justify-between gap-3 wide:mb-8">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">
+          Projects
+        </h1>
+        <ExternalLink
+          className="flex items-center gap-2 text-sm"
+          href={github + "?tab=repositories"}
+        >
+          <Image src="/github.svg" alt="" width={16} height={16} />
+          All repositories ↗
+        </ExternalLink>
+      </header>
+      {projects.map((project) => (
+        <ProjectEntry key={project.name} project={project} />
+      ))}
     </Page>
   );
 }
