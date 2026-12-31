@@ -1,44 +1,55 @@
-import { Wordmark } from "./components/Wordmark";
-import Image from "next/image";
+import Link from "next/link";
 import { connection } from "next/server";
 import { randomInt } from "node:crypto";
-import quotes from "../data/quotes.json";
-import NixWebring from "./components/NixWebring";
-
+import { LuArrowRight, LuArrowDown, LuMonitor } from "react-icons/lu";
+import { SiGithub } from "react-icons/si";
+import { profile, quotes, github, captures } from "../data/portfolio";
+import Catalog from "./Catalog";
+import Contact from "./Contact";
 export default async function Home() {
   await connection();
   const { author, quote } = quotes[randomInt(quotes.length)];
-
   return (
-    <main className="mx-auto flex w-full max-w-[840px] flex-1 flex-col items-center justify-center gap-6 px-5 py-10 text-center wide:gap-8 wide:px-6 wide:py-12">
-      <Image
-        className="w-28 rounded-full outline outline-offset-2 outline-white/22 wide:w-32"
-        src="/vimlinuz.png"
-        alt="Santosh Shrestha"
-        width={128}
-        height={128}
-        preload
-      />
-      <h1 className="text-[2rem]/[1.6]">
-        <Wordmark />
-      </h1>
-      <p className="max-w-prose text-base/[26px] text-pretty">
-        Hey there, I’m Santosh. I spend most of my time in a Linux terminal
-        and have a habit of turning minor inconveniences into weekend projects.
-      </p>
-      <figure className="max-w-[54ch] space-y-2 text-balance">
-        <p className="text-xs text-lavender">
-          Somewhere in a conversation, this stuck.
-        </p>
-        <blockquote className="text-[15px]/6 text-ink italic">
-          “{quote}”
-        </blockquote>
-        <figcaption className="font-mono text-[13px] text-muted">
-          <span aria-hidden="true">{"///"}</span>{" "}
-          {author}
-        </figcaption>
-      </figure>
-      <NixWebring />
-    </main>
+    <>
+      <section
+        className="hero"
+        style={{ backgroundImage: "url(/nixos/" + captures[0][0] + ".webp)" }}
+      >
+        <div className="wrap">
+          <h1>{profile.name}</h1>
+          <p>{profile.summary}</p>
+          <div className="row">
+            <a className="cta" href="#work">
+              View projects <LuArrowDown aria-hidden="true" />
+            </a>
+            <a href={github}>
+              <SiGithub aria-hidden="true" /> GitHub
+            </a>
+          </div>
+          <Link className="credit" href="/uses">
+            <LuMonitor aria-hidden="true" /> My Niri desktop{" "}
+            <LuArrowRight aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+      <div className="wrap">
+        <section id="work">
+          <div className="row heading">
+            <h2>Selected projects</h2>
+            <Link href="/projects">
+              All projects <LuArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+          <Catalog selected />
+        </section>
+        <div className="split">
+          <Contact />
+          <figure>
+            <blockquote>“{quote}”</blockquote>
+            <figcaption>— {author}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </>
   );
 }

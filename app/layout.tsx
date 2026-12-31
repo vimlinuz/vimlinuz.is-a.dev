@@ -1,47 +1,52 @@
-import ExternalLink from "./components/ExternalLink";
+import localFont from "next/font/local";
 import Script from "next/script";
-import type { Metadata } from "next";
-import { inter, mono, script } from "./fonts";
-import Header from "./components/Header";
-import Particles from "./components/Particles";
-import PageMotion from "./components/PageMotion";
-import { github, ring } from "./links";
+import { config, github, profile, webring } from "../data/portfolio";
+import Navigation from "./Navigation";
 import "./globals.css";
-
-export const metadata: Metadata = {
-  metadataBase: new URL("https://vimlinuz.is-a.dev"),
-  title: { default: "Santosh Shrestha · vimlinuz", template: "%s · vimlinuz" },
-  description:
-    "Santosh Shrestha (@vimlinuz) builds command-line tools in Rust and maintains packages in Nixpkgs.",
-  openGraph: { images: "/vimlinuz.png" },
+const display = localFont({
+  src: "./type/newsreader.woff2",
+  variable: "--display",
+  weight: "200 800",
+});
+const sans = localFont({
+  src: "./type/dm-sans.woff2",
+  variable: "--sans",
+  weight: "100 1000",
+});
+export const metadata = {
+  metadataBase: new URL(profile.site),
+  title: {
+    default: profile.name + " · " + profile.handle,
+    template: "%s · " + profile.handle,
+  },
+  description: profile.summary,
+  openGraph: { images: profile.avatar },
 };
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={[inter.variable, mono.variable, script.variable].join(" ")}
-    >
-      <body className="flex min-h-svh flex-col bg-[linear-gradient(135deg,#0f0f23,#1a1a2e_52%,#16213e)] font-sans text-[15px]/[1.6] text-muted scheme-dark">
-        <Particles />
-        <Header />
-        <PageMotion>{children}</PageMotion>
-        <footer className="border-t border-line text-sm/[1.6]">
-          <div className="mx-auto flex max-w-[840px] flex-col-reverse items-center justify-between gap-4 px-5 py-6 wide:flex-row wide:px-6">
-            <span>© {new Date().getFullYear()} Santosh Shrestha</span>
-            <nav
-              aria-label="Footer"
-              className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-[13px] font-medium wide:gap-5"
-            >
-              <ExternalLink href={github}>GitHub</ExternalLink>
-              <ExternalLink href={github + "/vimlinuz.is-a.dev"}>
-                Website source
-              </ExternalLink>
-              <ExternalLink href={ring}>Nix Webring</ExternalLink>
+    <html lang="en" className={display.variable + " " + sans.variable}>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Navigation />
+        <main id="main">{children}</main>
+        <footer>
+          <div className="wrap row">
+            <span>
+              © {new Date().getFullYear()} {profile.name}
+            </span>
+            <div className="row">
+              <a href={github}>GitHub</a>
+              <a href={profile.source}>Site source</a>
+              <a href={config}>NixOS config</a>
+            </div>
+            <nav className="row" aria-label="Nix Webring">
+              {webring.map(([name, url]) => (
+                <a key={name} href={url}>
+                  {name}
+                </a>
+              ))}
             </nav>
           </div>
         </footer>
